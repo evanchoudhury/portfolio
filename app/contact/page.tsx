@@ -7,21 +7,21 @@ import { Card } from "../components/card";
 const socials = [
 	{
 		icon: <Twitter size={20} />,
-		href: "https://twitter.com/chronark_",
+		href: "https://x.com/thatwoldandmoon",
 		label: "Twitter",
-		handle: "@chronark_",
+		handle: "@thatwoldandmoon",
 	},
 	{
 		icon: <Mail size={20} />,
-		href: "mailto:dev@chronark.com",
+		href: "mailto:evanchoudhury22@gmail.com",
 		label: "Email",
-		handle: "dev@chronark.com",
+		handle: "evanchoudhury22@gmail.com",
 	},
 	{
 		icon: <Github size={20} />,
-		href: "https://github.com/chronark",
+		href: "https://github.com/evanchoudhury",
 		label: "Github",
-		handle: "chronark",
+		handle: "evanchoudhury",
 	},
 ];
 

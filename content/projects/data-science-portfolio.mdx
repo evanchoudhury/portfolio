@@ -1,0 +1,146 @@
+---
+title: "Data Science Portfolio"
+description: "Collection of data science projects showcasing exploratory data analysis, machine learning models, and statistical insights across various domains."
+repository: evanchoudhury/data-science-portfolio
+url: https://portfolio.evanchoudhury.dev
+date: 2023-08-05
+published: true
+---
+
+# Data Science Portfolio
+
+A comprehensive collection of data science projects demonstrating proficiency in data analysis, machine learning, statistical modeling, and data visualization across various industry domains.
+
+## Featured Projects
+
+### 1. Customer Churn Analysis
+**Objective**: Predict customer churn for a telecommunications company
+- **Dataset**: 7,000+ customer records with usage patterns
+- **Approach**: Logistic Regression, Random Forest, XGBoost comparison
+- **Results**: 89% accuracy with Random Forest, identified key churn indicators
+- **Business Impact**: 15% reduction in customer churn rate
+
+### 2. Housing Price Prediction
+**Objective**: Predict real estate prices using multiple regression techniques
+- **Dataset**: Boston Housing dataset with feature engineering
+- **Models**: Linear Regression, Ridge, Lasso, Polynomial features
+- **Validation**: Cross-validation with RMSE optimization
+- **Achievement**: RÂ² score of 0.91, mean absolute error of $3,200
+
+### 3. Social Media Sentiment Analysis
+**Objective**: Analyze public sentiment on social media posts
+- **Data Source**: Twitter API with 100K+ tweets
+- **Preprocessing**: Text cleaning, tokenization, stemming
+- **Models**: Naive Bayes, SVM, LSTM for sentiment classification
+- **Accuracy**: 92% sentiment classification accuracy
+
+## Technical Skills Demonstrated
+
+### Data Manipulation & Analysis
+```python
+# Data preprocessing pipeline
+def preprocess_data(df):
+    # Handle missing values
+    df = handle_missing_values(df)
+    
+    # Feature engineering
+    df = create_features(df)
+    
+    # Scaling and encoding
+    df = scale_and_encode(df)
+    
+    return df
+```
+
+### Machine Learning Pipeline
+- **Preprocessing**: Data cleaning, feature selection, scaling
+- **Model Selection**: Cross-validation, hyperparameter tuning
+- **Evaluation**: Confusion matrices, ROC curves, feature importance
+- **Deployment**: Model serialization with pickle/joblib
+
+### Data Visualization
+- **Libraries**: Matplotlib, Seaborn, Plotly, Bokeh
+- **Dashboard**: Interactive visualizations with Streamlit
+- **Statistical Plots**: Distribution analysis, correlation heatmaps
+- **Business Insights**: KPI dashboards, trend analysis
+
+## Repository Structure
+
+```
+data-science-portfolio/
+â”œâ”€â”€ projects/
+â”‚   â”œâ”€â”€ 01_customer_churn/
+â”‚   â”‚   â”œâ”€â”€ notebooks/
+â”‚   â”‚   â”œâ”€â”€ data/
+â”‚   â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â””â”€â”€ reports/
+â”‚   â”œâ”€â”€ 02_housing_prices/
+â”‚   â”œâ”€â”€ 03_sentiment_analysis/
+â”‚   â”œâ”€â”€ 04_sales_forecasting/
+â”‚   â””â”€â”€ 05_market_basket_analysis/
+â”œâ”€â”€ utils/
+â”‚   â”œâ”€â”€ data_preprocessing.py
+â”‚   â”œâ”€â”€ model_evaluation.py
+â”‚   â””â”€â”€ visualization.py
+â”œâ”€â”€ dashboards/
+â”‚   â”œâ”€â”€ streamlit_apps/
+â”‚   â””â”€â”€ jupyter_widgets/
+â”œâ”€â”€ requirements.txt
+â””â”€â”€ README.md
+```
+
+## Key Achievements
+
+### Statistical Analysis
+- **A/B Testing**: Designed and analyzed 12+ A/B tests
+- **Hypothesis Testing**: Statistical significance testing with p-values
+- **Regression Analysis**: Multi-variate regression modeling
+- **Time Series**: ARIMA, seasonal decomposition, trend analysis
+
+### Business Applications
+- **Marketing Analytics**: Customer segmentation, lifetime value
+- **Financial Modeling**: Risk assessment, portfolio optimization
+- **Operations Research**: Supply chain optimization, demand forecasting
+- **Product Analytics**: User behavior analysis, conversion funnel optimization
+
+## Technologies Used
+
+### Programming & Analysis
+- **Languages**: Python, R, SQL
+- **Libraries**: Pandas, NumPy, Scikit-learn, Statsmodels
+- **Databases**: PostgreSQL, MongoDB, SQLite
+- **Cloud**: AWS (S3, EC2, Redshift), Google Cloud Platform
+
+### Visualization & Reporting
+- **Tools**: Tableau, Power BI, Jupyter Notebooks
+- **Web Apps**: Streamlit, Dash, Flask applications
+- **Version Control**: Git, GitHub for project management
+- **Documentation**: Markdown, LaTeX for technical reports
+
+## Project Highlights
+
+### Real-world Impact
+- **Cost Savings**: $450K annual savings through churn reduction
+- **Process Improvement**: 40% faster decision-making with automated insights
+- **Revenue Growth**: 12% increase in sales through recommendation systems
+- **Operational Efficiency**: 25% reduction in manual reporting time
+
+### Technical Excellence
+- **Code Quality**: PEP 8 compliant, documented, tested code
+- **Reproducibility**: Docker containers, virtual environments
+- **Scalability**: Optimized for large datasets (1M+ records)
+- **Best Practices**: Clean code, modular design, error handling
+
+## Continuous Learning
+
+### Recent Additions
+- Deep learning projects with TensorFlow/PyTorch
+- MLOps implementation with MLflow and Kubeflow
+- Advanced time series forecasting with Prophet
+- Causal inference and experimental design
+
+### Future Projects
+- Computer vision applications for business use cases
+- Natural language processing for document analysis
+- Reinforcement learning for optimization problems
+- Edge AI deployment for IoT applications

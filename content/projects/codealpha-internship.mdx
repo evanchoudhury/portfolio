@@ -1,0 +1,376 @@
+---
+title: "CodeAlpha Internship Projects"
+description: "Collection of Python projects developed during CodeAlpha internship, including chatbot development, game programming, stock portfolio tracking, and task automation."
+repository: evanchoudhury/CodeAlpha_Internship-Files
+url: https://github.com/evanchoudhury/CodeAlpha_Internship-Files
+date: "2024-08-01"
+published: true
+---
+
+# CodeAlpha Internship Projects
+
+A comprehensive collection of Python projects developed during my CodeAlpha internship program, showcasing diverse programming skills including AI chatbots, game development, financial applications, and automation scripting.
+
+## Project Overview
+
+This repository contains multiple Python projects that demonstrate proficiency in various programming domains, from natural language processing and game logic to financial data management and automation workflows.
+
+## Projects Included
+
+### 1. Basic Chatbot Application
+- **Natural Language Processing**: Rule-based conversational AI system
+- **Pattern Matching**: Sophisticated response generation using regex patterns
+- **Context Awareness**: Maintains conversation context for better interactions
+- **Extensible Architecture**: Easy to add new conversation topics and responses
+
+```python
+class ChatBot:
+    def __init__(self):
+        self.conversation_history = []
+        self.patterns = {
+            'greeting': [r'hello', r'hi', r'hey', r'good morning'],
+            'question': [r'what', r'how', r'why', r'when', r'where'],
+            'goodbye': [r'bye', r'goodbye', r'see you', r'farewell']
+        }
+        self.responses = {
+            'greeting': ['Hello! How can I help you?', 'Hi there!', 'Hey! What\'s up?'],
+            'question': ['That\'s a great question!', 'Let me think about that...'],
+            'goodbye': ['Goodbye! Have a great day!', 'See you later!']
+        }
+    
+    def process_message(self, user_input):
+        user_input = user_input.lower().strip()
+        self.conversation_history.append(('user', user_input))
+        
+        # Pattern matching for response generation
+        for category, patterns in self.patterns.items():
+            for pattern in patterns:
+                if re.search(pattern, user_input):
+                    response = random.choice(self.responses[category])
+                    self.conversation_history.append(('bot', response))
+                    return response
+        
+        # Default response for unmatched patterns
+        default_responses = [
+            "I'm not sure I understand. Can you rephrase that?",
+            "That's interesting! Tell me more.",
+            "I'm still learning. Can you help me understand?"
+        ]
+        response = random.choice(default_responses)
+        self.conversation_history.append(('bot', response))
+        return response
+```
+
+### 2. Hangman Game Implementation
+- **Game Logic**: Complete implementation of classic word-guessing game
+- **Word Database**: Extensive vocabulary with difficulty levels
+- **Visual Feedback**: ASCII art hangman drawing with game progression
+- **Score System**: Points calculation based on word difficulty and attempts
+
+```python
+class HangmanGame:
+    def __init__(self):
+        self.word_lists = {
+            'easy': ['cat', 'dog', 'sun', 'car', 'book'],
+            'medium': ['python', 'computer', 'algorithm', 'function'],
+            'hard': ['cryptocurrency', 'optimization', 'polymorphism']
+        }
+        self.hangman_art = [
+            '  +---+',
+            '  |   |',
+            '  |   O',
+            '  |  /|\\',
+            '  |  / \\',
+            '  |',
+            '======='
+        ]
+        
+    def start_game(self, difficulty='medium'):
+        self.current_word = random.choice(self.word_lists[difficulty]).upper()
+        self.guessed_letters = set()
+        self.incorrect_guesses = 0
+        self.max_incorrect = 6
+        self.game_over = False
+        
+        print("Welcome to Hangman!")
+        print(f"Word: {self.get_display_word()}")
+        
+    def make_guess(self, letter):
+        letter = letter.upper()
+        
+        if letter in self.guessed_letters:
+            return "You already guessed that letter!"
+        
+        self.guessed_letters.add(letter)
+        
+        if letter in self.current_word:
+            if self.get_display_word() == self.current_word:
+                self.game_over = True
+                return f"Congratulations! You won! The word was {self.current_word}"
+            return f"Good guess! {self.get_display_word()}"
+        else:
+            self.incorrect_guesses += 1
+            if self.incorrect_guesses >= self.max_incorrect:
+                self.game_over = True
+                return f"Game Over! The word was {self.current_word}"
+            return f"Wrong! {self.get_hangman_display()}"
+    
+    def get_display_word(self):
+        return ' '.join([letter if letter in self.guessed_letters else '_' 
+                        for letter in self.current_word])
+```
+
+### 3. Stock Portfolio Tracker
+- **Real-time Data**: Integration with financial APIs for live stock prices
+- **Portfolio Management**: Add, remove, and track stock holdings
+- **Performance Analytics**: Calculate gains/losses and portfolio performance
+- **Data Visualization**: Charts and graphs for portfolio analysis
+
+```python
+class StockPortfolio:
+    def __init__(self):
+        self.holdings = {}
+        self.transactions = []
+        self.api_key = os.getenv('ALPHA_VANTAGE_API_KEY')
+        self.base_url = 'https://www.alphavantage.co/query'
+        
+    def add_stock(self, symbol, quantity, purchase_price):
+        if symbol in self.holdings:
+            # Calculate weighted average price
+            current_qty = self.holdings[symbol]['quantity']
+            current_avg = self.holdings[symbol]['avg_price']
+            
+            new_total_qty = current_qty + quantity
+            new_avg_price = ((current_qty * current_avg) + 
+                           (quantity * purchase_price)) / new_total_qty
+            
+            self.holdings[symbol] = {
+                'quantity': new_total_qty,
+                'avg_price': new_avg_price
+            }
+        else:
+            self.holdings[symbol] = {
+                'quantity': quantity,
+                'avg_price': purchase_price
+            }
+        
+        # Record transaction
+        self.transactions.append({
+            'symbol': symbol,
+            'action': 'BUY',
+            'quantity': quantity,
+            'price': purchase_price,
+            'timestamp': datetime.now()
+        })
+    
+    def get_current_price(self, symbol):
+        params = {
+            'function': 'GLOBAL_QUOTE',
+            'symbol': symbol,
+            'apikey': self.api_key
+        }
+        
+        response = requests.get(self.base_url, params=params)
+        data = response.json()
+        
+        if 'Global Quote' in data:
+            return float(data['Global Quote']['05. price'])
+        return None
+    
+    def calculate_portfolio_value(self):
+        total_value = 0
+        portfolio_summary = []
+        
+        for symbol, holding in self.holdings.items():
+            current_price = self.get_current_price(symbol)
+            if current_price:
+                position_value = holding['quantity'] * current_price
+                gain_loss = (current_price - holding['avg_price']) * holding['quantity']
+                gain_loss_percent = ((current_price - holding['avg_price']) / 
+                                   holding['avg_price']) * 100
+                
+                portfolio_summary.append({
+                    'symbol': symbol,
+                    'quantity': holding['quantity'],
+                    'avg_price': holding['avg_price'],
+                    'current_price': current_price,
+                    'position_value': position_value,
+                    'gain_loss': gain_loss,
+                    'gain_loss_percent': gain_loss_percent
+                })
+                
+                total_value += position_value
+        
+        return {
+            'total_portfolio_value': total_value,
+            'positions': portfolio_summary
+        }
+```
+
+### 4. Task Automation Scripts
+- **File Organization**: Automated file sorting and organization by type and date
+- **Data Processing**: Batch processing of CSV files and data transformation
+- **System Monitoring**: Automated system health checks and reporting
+- **Scheduled Tasks**: Cron-like scheduling for recurring automation tasks
+
+```python
+class TaskAutomation:
+    def __init__(self):
+        self.file_extensions = {
+            'images': ['.jpg', '.jpeg', '.png', '.gif', '.bmp'],
+            'documents': ['.pdf', '.doc', '.docx', '.txt', '.rtf'],
+            'videos': ['.mp4', '.avi', '.mkv', '.mov', '.wmv'],
+            'audio': ['.mp3', '.wav', '.flac', '.aac'],
+            'archives': ['.zip', '.rar', '.7z', '.tar', '.gz']
+        }
+        
+    def organize_downloads(self, download_path):
+        """Organize files in downloads folder by type"""
+        for filename in os.listdir(download_path):
+            file_path = os.path.join(download_path, filename)
+            
+            if os.path.isfile(file_path):
+                file_extension = os.path.splitext(filename)[1].lower()
+                
+                # Determine file category
+                category = 'others'
+                for cat, extensions in self.file_extensions.items():
+                    if file_extension in extensions:
+                        category = cat
+                        break
+                
+                # Create category folder if it doesn't exist
+                category_path = os.path.join(download_path, category)
+                os.makedirs(category_path, exist_ok=True)
+                
+                # Move file to appropriate folder
+                destination = os.path.join(category_path, filename)
+                shutil.move(file_path, destination)
+                print(f"Moved {filename} to {category} folder")
+    
+    def batch_rename_files(self, directory, pattern, replacement):
+        """Batch rename files using regex patterns"""
+        renamed_count = 0
+        
+        for filename in os.listdir(directory):
+            if re.search(pattern, filename):
+                new_name = re.sub(pattern, replacement, filename)
+                old_path = os.path.join(directory, filename)
+                new_path = os.path.join(directory, new_name)
+                
+                os.rename(old_path, new_path)
+                print(f"Renamed: {filename} → {new_name}")
+                renamed_count += 1
+        
+        return renamed_count
+    
+    def schedule_task(self, task_function, interval_minutes):
+        """Schedule a task to run at specified intervals"""
+        def run_scheduled_task():
+            while True:
+                try:
+                    task_function()
+                    print(f"Task executed at {datetime.now()}")
+                except Exception as e:
+                    print(f"Task execution failed: {e}")
+                
+                time.sleep(interval_minutes * 60)
+        
+        # Run in separate thread
+        task_thread = threading.Thread(target=run_scheduled_task, daemon=True)
+        task_thread.start()
+        return task_thread
+```
+
+## Technical Skills Demonstrated
+
+### Programming Fundamentals
+- **Object-Oriented Programming**: Class design and inheritance patterns
+- **Error Handling**: Comprehensive exception handling and logging
+- **File I/O Operations**: Reading, writing, and processing various file formats
+- **Data Structures**: Effective use of lists, dictionaries, sets, and tuples
+
+### External API Integration
+- **HTTP Requests**: RESTful API calls and response handling
+- **Authentication**: API key management and secure token handling
+- **Rate Limiting**: Implementing request throttling for API compliance
+- **Error Recovery**: Robust error handling for network operations
+
+### User Interface Development
+- **Command Line Interface**: Interactive CLI applications with user input validation
+- **Menu Systems**: Hierarchical navigation and option selection
+- **Progress Indicators**: Visual feedback for long-running operations
+- **Input Validation**: Comprehensive user input sanitization and validation
+
+## Development Process
+
+### Code Quality Standards
+- **PEP 8 Compliance**: Consistent Python coding style guidelines
+- **Documentation**: Comprehensive docstrings and inline comments
+- **Modular Design**: Separation of concerns and reusable components
+- **Testing**: Unit tests for critical functionality
+
+### Version Control
+- **Git Workflow**: Structured commit history with meaningful messages
+- **Branch Management**: Feature branches for individual project components
+- **Code Reviews**: Self-review and improvement iterations
+- **Documentation**: README files and project documentation
+
+## Learning Outcomes
+
+### Technical Growth
+- **API Integration**: Gained experience with real-world API consumption
+- **Problem Solving**: Developed systematic approach to complex programming challenges
+- **Code Architecture**: Learned to structure larger Python projects effectively
+- **Testing Methodologies**: Understanding of test-driven development principles
+
+### Professional Skills
+- **Project Management**: Planning and executing multiple concurrent projects
+- **Time Management**: Meeting deadlines while maintaining code quality
+- **Documentation**: Technical writing and code documentation skills
+- **Collaboration**: Working with mentors and receiving constructive feedback
+
+## Repository Structure
+
+```
+CodeAlpha_Internship-Files/
+├── CodeAlpha_Basic Chatbot/
+│   ├── chatbot.py
+│   ├── patterns.json
+│   ├── responses.json
+│   └── README.md
+├── CodeAlpha_Hangman Game/
+│   ├── hangman.py
+│   ├── word_lists.py
+│   ├── hangman_art.py
+│   └── README.md
+├── CodeAlpha_Stock Portfolio Tracker/
+│   ├── portfolio_tracker.py
+│   ├── stock_api.py
+│   ├── data_visualization.py
+│   ├── config.py
+│   └── README.md
+├── CodeAlpha_TASK 3 Task Automation with Python Scripts/
+│   ├── file_organizer.py
+│   ├── batch_processor.py
+│   ├── system_monitor.py
+│   ├── scheduler.py
+│   └── README.md
+└── README.md
+```
+
+## Future Enhancements
+
+### Planned Improvements
+- **GUI Development**: Tkinter or PyQt interfaces for desktop applications
+- **Web Integration**: Flask web applications for browser-based access
+- **Database Integration**: SQLite database for persistent data storage
+- **Advanced Analytics**: Machine learning integration for predictive features
+
+### Scalability Considerations
+- **Cloud Deployment**: Containerized applications for cloud platforms
+- **Performance Optimization**: Profiling and optimization for larger datasets
+- **Security Enhancements**: Encryption and secure credential management
+- **Multi-user Support**: Authentication and user management systems
+
+This internship project collection demonstrates practical Python programming skills across multiple domains, showing versatility in problem-solving and application development.

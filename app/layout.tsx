@@ -6,19 +6,19 @@ import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
   title: {
-    default: "chronark.com",
-    template: "%s | chronark.com",
+    default: "Evan Choudhury - AI/ML Engineer & Full-Stack Developer",
+    template: "%s | Evan Choudhury",
   },
-  description: "Co-founder of unkey.dev and founder of planetfall.io",
+  description: "AI/ML Engineer, Full-Stack Developer, and Tech Innovator specializing in machine learning, cloud computing, and scalable applications. Expert in Python, JavaScript, React, TensorFlow, and AWS.",
   openGraph: {
-    title: "chronark.com",
+    title: "Evan Choudhury - AI/ML Engineer & Full-Stack Developer",
     description:
-      "Co-founder of unkey.dev and founder of planetfall.io",
-    url: "https://chronark.com",
-    siteName: "chronark.com",
+      "AI/ML Engineer, Full-Stack Developer, and Tech Innovator specializing in machine learning, cloud computing, and scalable applications.",
+    url: "https://evanchoudhury.dev",
+    siteName: "Evan Choudhury Portfolio",
     images: [
       {
-        url: "https://chronark.com/og.png",
+        url: "https://evanchoudhury.dev/og.png",
         width: 1920,
         height: 1080,
       },
